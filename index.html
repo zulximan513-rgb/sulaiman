@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sulaiman | Professional Cybersecurity Trainer & Ethical Hacker Portfolio. Discover advanced threat defense, MERN stack security, and certification milestones.">
+  <meta name="author" content="Sulaiman">
+  <title>SULAIMAN // CYBERSECURITY PORTFOLIO</title>
+  
+  <!-- CSS Stylesheets -->
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome for Cyberpunk/Security Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Custom Cyber Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Scanning Laser Lines Overlay -->
+  <div class="scanline"></div>
+  
+  <!-- Custom Interactive Cursor Background Glow -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- Background Matrix Digital Rain Canvas -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <!-- ==========================================
+       Hacker Terminal Loading Overlay Screen
+       ========================================== -->
+  <div id="bootloader">
+    <div class="terminal-loader">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot-red"></span>
+          <span class="dot-yellow"></span>
+          <span class="dot-green"></span>
+        </div>
+        <div class="terminal-title">SULAIMAN-PORTFOLIO-INIT.SH v4.8</div>
+        <div class="terminal-right-icon"><i class="fas fa-microchip"></i></div>
+      </div>
+      <div class="terminal-body" id="loader-terminal-body">
+        <!-- Lines injected dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       Section 1: Fixed Glassmorphism Navbar
+       ========================================== -->
+  <nav class="navbar navbar-expand-lg cyber-navbar fixed-top">
+    <div class="container">
+      <a class="navbar-brand cyber-logo" href="#hero">
+        SULAIMAN<span>.SEC</span>
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#cyberNav" aria-controls="cyberNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fas fa-bars-staggered fs-3"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="cyberNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="cyber-nav-link active" href="#hero">// HERO</a></li>
+          <li class="nav-item"><a class="cyber-nav-link" href="#about">// ABOUT</a></li>
+          <li class="nav-item"><a class="cyber-nav-link" href="#skills">// SKILLS</a></li>
+          <li class="nav-item"><a class="cyber-nav-link" href="#services">// SERVICES</a></li>
+          <li class="nav-item"><a class="cyber-nav-link" href="#projects">// PROJECTS</a></li>
+          <li class="nav-item"><a class="cyber-nav-link" href="#experience">// TIMELINE</a></li>
+          <li class="nav-item"><a class="cyber-nav-link" href="#contact">// CONTACT</a></li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <button class="audio-control" id="sound-toggle">
+              <i class="fas fa-volume-mute"></i> AUDIO: OFF
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       Section 2: Hero Section (Main Entry)
+       ========================================== -->
+  <section class="hero-section d-flex align-items-center" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <div class="hud-panel">
+            <!-- HUD Panel Corners -->
+            <div class="hud-corner hud-corner-tl"></div>
+            <div class="hud-corner hud-corner-tr"></div>
+            <div class="hud-corner hud-corner-bl"></div>
+            <div class="hud-corner hud-corner-br"></div>
+            
+            <div class="system-status-indicator">
+              <span class="status-dot"></span>
+              PORTFOLIO PROTOCOL: ACTIVE // INTUSION DEFENSE STATUS: ONLINE
+            </div>
+            
+            <h1 class="hero-title-glitch mb-3">SULAIMAN</h1>
+            <div class="hero-subtitle mb-4">
+              &gt; <span class="typed-text" id="typed-text">BOOTING...</span><span class="cursor-blink">|</span>
+            </div>
+            
+            <p class="hero-description">
+              As a professional Cybersecurity Trainer at Livewire and a BCA graduate from TBML College, I instruct enterprise professionals and collegiate teams in defensive operations, ethical hacking, SOC administration, and secure MERN stack deployments.
+            </p>
+            
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#projects" class="cyber-btn cyber-btn-primary">
+                <i class="fas fa-terminal me-2"></i> INTRUDE PORTFOLIO
+              </a>
+              <a href="#contact" class="cyber-btn cyber-btn-secondary">
+                <i class="fas fa-file-shield me-2"></i> SECURE CONTACT
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 d-none d-lg-block">
+          <!-- Cyber HUD side metrics -->
+          <div class="hud-panel p-4" style="border-color: rgba(0, 255, 136, 0.15)">
+            <div class="hud-corner hud-corner-tl"></div>
+            <div class="hud-corner hud-corner-tr"></div>
+            <div class="hud-corner hud-corner-bl"></div>
+            <div class="hud-corner hud-corner-br"></div>
+            
+            <div class="font-mono text-success mb-3" style="font-size: 0.85rem;">
+              <i class="fas fa-chart-line me-2"></i> SYSTEM METRICS
+            </div>
+            
+            <div class="mb-3">
+              <div class="d-flex justify-content-between text-muted font-mono" style="font-size: 0.75rem;">
+                <span>CPU LOADING</span>
+                <span id="hud-cpu-load">12.5%</span>
+              </div>
+              <div class="cyber-progress-bar-bg" style="height: 4px;">
+                <div class="cyber-progress-bar" style="width: 15%; background: var(--neon-green)"></div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between text-muted font-mono" style="font-size: 0.75rem;">
+                <span>NETWORK TRAFFIC</span>
+                <span id="hud-network-load">18.4 Mbps</span>
+              </div>
+              <div class="cyber-progress-bar-bg" style="height: 4px;">
+                <div class="cyber-progress-bar" style="width: 25%; background: var(--cyan-blue)"></div>
+              </div>
+            </div>
+
+            <div class="font-mono text-muted" style="font-size: 0.75rem;">
+              <div class="d-flex justify-content-between py-1">
+                <span>GATEWAY IP:</span>
+                <span class="text-white">192.168.105.1</span>
+              </div>
+              <div class="d-flex justify-content-between py-1">
+                <span>FIREWALL STATUS:</span>
+                <span class="text-success font-bold">COMPLIANT</span>
+              </div>
+              <div class="d-flex justify-content-between py-1">
+                <span>LOC:</span>
+                <span class="text-white">INDIA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Section 3: About Me Section
+       ========================================== -->
+  <section class="section-padding" id="about">
+    <div class="container">
+      
+      <div class="cyber-section-header text-center">
+        <span class="section-code-label">&lt;init_about_module&gt;</span>
+        <h2 class="section-title">ABOUT <span>ME</span></h2>
+      </div>
+
+      <div class="row align-items-center">
+        <!-- Portrait Image -->
+        <div class="col-lg-5 mb-5 mb-lg-0 text-center">
+          <div class="about-image-wrapper">
+            <div class="about-cyber-mesh"></div>
+            <img src="assets/portrait.png" alt="Sulaiman Cyber Trainer Portrait" class="about-image">
+          </div>
+        </div>
+
+        <!-- Description Details -->
+        <div class="col-lg-7">
+          <div class="about-details">
+            <h3 class="about-subtitle">Sulaiman <span>// Cybersecurity Specialist & Trainer</span></h3>
+            <p class="about-text">
+              I am an enthusiastic Cybersecurity Trainer at <strong>Livewire</strong>, holding a Bachelor's Degree in Computer Applications (BCA) from <strong>TBML College</strong>. Driven by the mission of defensive engineering, I specialize in training developers, students, and system administrators on defensive network architectures, vulnerability analysis, and cyber forensics.
+            </p>
+            <p class="about-text">
+              My expertise bridges the gap between secure environment deployments and offensive simulations (Red Team/Blue Team strategies). Additionally, I design robust full-stack applications with high security constraints utilizing the MERN Stack ecosystem (MongoDB, Express, React, Node.js), ensuring complete data isolation and encryption schemas.
+            </p>
+            
+            <!-- Statistics Panel Cards -->
+            <div class="stats-grid mt-4">
+              <div class="stat-card">
+                <div class="stat-number" data-target="1500" data-append="+">0</div>
+                <div class="stat-label">Students Trained</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number" data-target="120" data-append="+">0</div>
+                <div class="stat-label">Vulnerabilities Found</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number" data-target="450" data-append="+">0</div>
+                <div class="stat-label">CTF Challenge Solved</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number" data-target="99.9" data-append="%">0</div>
+                <div class="stat-label">System Defense Rating</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Section 4: Skills Section
+       ========================================== -->
+  <section class="section-padding" id="skills" style="background: rgba(2, 6, 13, 0.5);">
+    <div class="container">
+      
+      <div class="cyber-section-header text-center">
+        <span class="section-code-label">&lt;skills_matrix_analyzer&gt;</span>
+        <h2 class="section-title">SKILLS <span>INVENTORY</span></h2>
+      </div>
+
+      <div class="row">
+        <!-- Column 1: Cybersecurity & Defensive operations -->
+        <div class="col-lg-6 mb-4">
+          <h3 class="skill-category-title">
+            <i class="fas fa-shield-halved"></i> CYBER DEFENSE & SIMULATION
+          </h3>
+          
+          <!-- Skill Card -->
+          <div class="skill-card">
+            <div class="skill-info">
+              <span class="skill-name">Ethical Hacking & Vulnerability Assessment</span>
+              <span class="skill-percent">95%</span>
+            </div>
+            <div class="cyber-progress-bar-bg">
+              <div class="cyber-progress-bar" data-width="95"></div>
+            </div>
+          </div>
+
+          <!-- Skill Card -->
+          <div class="skill-card">
+            <div class="skill-info">
+              <span class="skill-name">Penetration Testing (Network & Web App)</span>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="cyber-progress-bar-bg">
+              <div class="cyber-progress-bar" data-width="90"></div>
+            </div>
+          </div>
+
+          <!-- Skill Card -->
+          <div class="skill-card">
+            <div class="skill-info">
+              <span class="skill-name">SOC Analysis & Threat Hunting</span>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="cyber-progress-bar-bg">
+              <div class="cyber-progress-bar" data-width="85"></div>
+            </div>
+          </div>
+
+          <!-- Skill Card -->
+          <div class="skill-card">
+            <div class="skill-info">
+              <span class="skill-name">Network Security & Cryptography</span>
+              <span class="skill-percent">92%</span>
+            </div>
+            <div class="cyber-progress-bar-bg">
+              <div class="cyber-progress-bar" data-width="92"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: MERN Stack & Artificial Intelligence -->
+        <div class="col-lg-6 mb-4">
+          <h3 class="skill-category-title">
+            <i class="fas fa-code-branch"></i> SECURE DEVELOPMENT & AI
+          </h3>
+
+          <!-- Skill Card -->
+          <div class="skill-card skill-blue">
+            <div class="skill-info">
+              <span class="skill-name">Full Stack MERN Development (React/Node)</span>
+              <span class="skill-percent">88%</span>
+            </div>
+            <div class="cyber-progress-bar-bg">
+              <div class="cyber-progress-bar" data-width="88"></div>
+            </div>
+          </div>
+
+          <!-- Skill Card -->
+          <div class="skill-card skill-blue">
+            <div class="skill-info">
+              <span class="skill-name">Database Security & Management (MongoDB)</span>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="cyber-progress-bar-bg">
+              <div class="cyber-progress-bar" data-width="90"></div>
+            </div>
+          </div>
+
+          <!-- Skill Card -->
+          <div class="skill-card skill-blue">
+            <div class="skill-info">
+              <span class="skill-name">Artificial Intelligence Integration</span>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="cyber-progress-bar-bg">
+              <div class="cyber-progress-bar" data-width="80"></div>
+            </div>
+          </div>
+
+          <!-- Skill Card -->
+          <div class="skill-card skill-blue">
+            <div class="skill-info">
+              <span class="skill-name">Secure REST API Formulations</span>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="cyber-progress-bar-bg">
+              <div class="cyber-progress-bar" data-width="85"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Section 5: Services Section
+       ========================================== -->
+  <section class="section-padding" id="services">
+    <div class="container">
+      
+      <div class="cyber-section-header text-center">
+        <span class="section-code-label">&lt;services_vector_deployment&gt;</span>
+        <h2 class="section-title">SECURITY <span>SERVICES</span></h2>
+      </div>
+
+      <div class="row">
+        <!-- Service 1 -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card">
+            <div class="service-icon-box">
+              <i class="fas fa-terminal"></i>
+            </div>
+            <h3 class="service-title">Ethical Hacking & Audits</h3>
+            <p class="service-desc">
+              Comprehensive internal and external penetration testing of system services, exposing vulnerable open ports, credential flaws, and misconfigured setups.
+            </p>
+            <div class="font-mono text-success" style="font-size: 0.8rem;">STATUS: AVAILABLE</div>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card service-alt">
+            <div class="service-icon-box">
+              <i class="fas fa-shield-heart"></i>
+            </div>
+            <h3 class="service-title">Vulnerability Assessment</h3>
+            <p class="service-desc">
+              Automated scans combined with manual intelligence checks (OWASP Top 10) to categorize threat risks and layout operational security plans.
+            </p>
+            <div class="font-mono text-info" style="font-size: 0.8rem;">STATUS: AVAILABLE</div>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card">
+            <div class="service-icon-box">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h3 class="service-title">AI Solutions Integration</h3>
+            <p class="service-desc">
+              Utilizing intelligence pipelines to analyze log anomalies, automatically tag threat alerts, and isolate compromised systems before data leakage.
+            </p>
+            <div class="font-mono text-success" style="font-size: 0.8rem;">STATUS: DEVELOPMENT</div>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card service-alt">
+            <div class="service-icon-box">
+              <i class="fas fa-database"></i>
+            </div>
+            <h3 class="service-title">Secure MERN Stack Web Apps</h3>
+            <p class="service-desc">
+              Designing full-stack portals with strict JSON Web Token validation, encrypted cookie sessions, and secure database isolation layers.
+            </p>
+            <div class="font-mono text-info" style="font-size: 0.8rem;">STATUS: AVAILABLE</div>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card">
+            <div class="service-icon-box">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3 class="service-title">Cybersecurity Training</h3>
+            <p class="service-desc">
+              Instructional courses tailored for engineering colleges and corporate workspaces covering ethical hacking, SOC layouts, and offensive defense strategies.
+            </p>
+            <div class="font-mono text-success" style="font-size: 0.8rem;">STATUS: ACTIVE AT LIVEWIRE</div>
+          </div>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="service-card service-alt">
+            <div class="service-icon-box">
+              <i class="fas fa-server"></i>
+            </div>
+            <h3 class="service-title">Network Defense Configuration</h3>
+            <p class="service-desc">
+              Setting up secure firewall routers, access control lists, network segmentation policies, and centralized logging servers.
+            </p>
+            <div class="font-mono text-info" style="font-size: 0.8rem;">STATUS: ACTIVE</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Section 6: Projects Section
+       ========================================== -->
+  <section class="section-padding" id="projects" style="background: rgba(2, 6, 13, 0.5);">
+    <div class="container">
+      
+      <div class="cyber-section-header text-center">
+        <span class="section-code-label">&lt;projects_dossier_archives&gt;</span>
+        <h2 class="section-title">DEPLOYED <span>SYSTEMS</span></h2>
+      </div>
+
+      <div class="row">
+        <!-- Project 1 -->
+        <div class="col-lg-6 mb-4">
+          <div class="project-card">
+            <div class="project-header-panel">
+              <div class="project-dot-indicators">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <div class="project-shell-title">sulaiman-sec@threat-det:~$</div>
+              <div class="text-success"><i class="fas fa-circle-nodes"></i></div>
+            </div>
+            <!-- Interactive Live Log Terminal Visualizer -->
+            <div class="project-terminal-container">
+              <div class="project-terminal-overlay"></div>
+              <span class="terminal-log system">[INIT] Booting Cyber Threat Detection System...</span>
+              <span class="terminal-log success">[OK] Log analyzer models parsed successfully.</span>
+              <span class="terminal-log success">[OK] Port listener online on socket :4500</span>
+              <span class="terminal-log">[SCAN] Analyzing traffic signature...</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Cyber Threat Detection System</h3>
+              <p class="project-desc">
+                An automated network packet sniffer that monitors ports in real-time, matching traffic against signature-based algorithms to flag anomalous access attempts.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">Node.js</span>
+                <span class="project-tag">Socket.io</span>
+                <span class="project-tag">Wireshark Lib</span>
+                <span class="project-tag">Security</span>
+              </div>
+              <div class="project-btn-row">
+                <a href="#" class="project-btn">DECRYPT CODE</a>
+                <a href="#" class="project-btn project-btn-alt">LAUNCH SHELL</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="col-lg-6 mb-4">
+          <div class="project-card">
+            <div class="project-header-panel">
+              <div class="project-dot-indicators">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <div class="project-shell-title">sulaiman-sec@ai-sec-assistant:~$</div>
+              <div class="text-info"><i class="fas fa-brain"></i></div>
+            </div>
+            <!-- Interactive Live Log Terminal Visualizer -->
+            <div class="project-terminal-container">
+              <div class="project-terminal-overlay"></div>
+              <span class="terminal-log system">[INIT] Launching AI Security Assistant Agent...</span>
+              <span class="terminal-log success">[OK] LLM vector database mappings cached.</span>
+              <span class="terminal-log success">[OK] Prompt gateway verified secure.</span>
+              <span class="terminal-log">[INFO] Scanning uploaded firewall config log...</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">AI Security Assistant</h3>
+              <p class="project-desc">
+                An offline local LLM utility that ingests network router configurations and outputs categorized vulnerability reports and compliance steps.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">HuggingFace</span>
+                <span class="project-tag">LlamaIndex</span>
+                <span class="project-tag">PyTorch</span>
+              </div>
+              <div class="project-btn-row">
+                <a href="#" class="project-btn">DECRYPT CODE</a>
+                <a href="#" class="project-btn project-btn-alt">LAUNCH SHELL</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="col-lg-6 mb-4">
+          <div class="project-card">
+            <div class="project-header-panel">
+              <div class="project-dot-indicators">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <div class="project-shell-title">sulaiman-sec@vuln-scanner:~$</div>
+              <div class="text-success"><i class="fas fa-bug"></i></div>
+            </div>
+            <!-- Interactive Live Log Terminal Visualizer -->
+            <div class="project-terminal-container">
+              <div class="project-terminal-overlay"></div>
+              <span class="terminal-log system">[INIT] Preparing Automated Vulnerability Scanner...</span>
+              <span class="terminal-log success">[OK] Loaded OWASP Top 10 payload templates.</span>
+              <span class="terminal-log success">[OK] SQL Injection payloads verified.</span>
+              <span class="terminal-log">[SCAN] Targeting remote sandbox environment...</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Vulnerability Scanner</h3>
+              <p class="project-desc">
+                A custom scanning script designed to spider target web URLs, inject sanitization tests, and identify potential SQLi, XSS, and broken access controls.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Requests</span>
+                <span class="project-tag">BeautifulSoup</span>
+                <span class="project-tag">Security</span>
+              </div>
+              <div class="project-btn-row">
+                <a href="#" class="project-btn">DECRYPT CODE</a>
+                <a href="#" class="project-btn project-btn-alt">LAUNCH SHELL</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="col-lg-6 mb-4">
+          <div class="project-card">
+            <div class="project-header-panel">
+              <div class="project-dot-indicators">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <div class="project-shell-title">sulaiman-sec@mern-soc-dash:~$</div>
+              <div class="text-info"><i class="fas fa-desktop"></i></div>
+            </div>
+            <!-- Interactive Live Log Terminal Visualizer -->
+            <div class="project-terminal-container">
+              <div class="project-terminal-overlay"></div>
+              <span class="terminal-log system">[INIT] Starting MERN Security Dashboard App...</span>
+              <span class="terminal-log success">[OK] Connected to MongoDB cluster (Secured TLS).</span>
+              <span class="terminal-log success">[OK] Server listening on port :5000</span>
+              <span class="terminal-log">[INFO] Monitoring JWT active user sessions...</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">MERN Security Dashboard</h3>
+              <p class="project-desc">
+                A secure SOC monitoring portal displaying active firewall blocks, live network logs, user registration audits, and admin threat controls.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">MongoDB</span>
+                <span class="project-tag">Express.js</span>
+                <span class="project-tag">React.js</span>
+                <span class="project-tag">Node.js</span>
+              </div>
+              <div class="project-btn-row">
+                <a href="#" class="project-btn">DECRYPT CODE</a>
+                <a href="#" class="project-btn project-btn-alt">LAUNCH SHELL</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Section 7: Certifications Section
+       ========================================== -->
+  <section class="section-padding" id="certifications">
+    <div class="container">
+      
+      <div class="cyber-section-header text-center">
+        <span class="section-code-label">&lt;verification_certification_records&gt;</span>
+        <h2 class="section-title">CERTIFICATES <span>&amp; CREDENTIALS</span></h2>
+      </div>
+
+      <div class="row">
+        <div class="col-12">
+          <!-- Horizontal Timeline on Desktop, stacked on Mobile -->
+          <ul class="timeline-horizontal">
+            <!-- Timeline Item 1 -->
+            <li class="timeline-horizontal-item">
+              <div class="timeline-cert-card">
+                <div class="cert-year">&gt; 2023</div>
+                <h4 class="cert-name">Certified Ethical Hacker (CEH)</h4>
+                <p class="cert-issuer">EC-Council Training Standards</p>
+              </div>
+              <div class="timeline-node"></div>
+            </li>
+
+            <!-- Timeline Item 2 -->
+            <li class="timeline-horizontal-item">
+              <div class="timeline-cert-card">
+                <div class="cert-year">&gt; 2024</div>
+                <h4 class="cert-name">CompTIA Security+ Certification</h4>
+                <p class="cert-issuer">Network Defense & Auditing</p>
+              </div>
+              <div class="timeline-node"></div>
+            </li>
+
+            <!-- Timeline Item 3 -->
+            <li class="timeline-horizontal-item">
+              <div class="timeline-cert-card">
+                <div class="cert-year">&gt; 2024</div>
+                <h4 class="cert-name">Certified Cybersecurity Trainer</h4>
+                <p class="cert-issuer">Livewire Network Specialist Group</p>
+              </div>
+              <div class="timeline-node"></div>
+            </li>
+
+            <!-- Timeline Item 4 -->
+            <li class="timeline-horizontal-item">
+              <div class="timeline-cert-card">
+                <div class="cert-year">&gt; 2025</div>
+                <h4 class="cert-name">Full Stack Developer Credential</h4>
+                <p class="cert-issuer">MERN Stack Security Protocols</p>
+              </div>
+              <div class="timeline-node"></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Section 8: Experience Timeline Section
+       ========================================== -->
+  <section class="section-padding" id="experience" style="background: rgba(2, 6, 13, 0.5);">
+    <div class="container">
+      
+      <div class="cyber-section-header text-center">
+        <span class="section-code-label">&lt;experience_timeline_log&gt;</span>
+        <h2 class="section-title">CHRONOLOGICAL <span>TIMELINE</span></h2>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <ul class="timeline-vertical">
+            <!-- Timeline Item 1 -->
+            <li class="timeline-vertical-item">
+              <div class="timeline-vertical-body">
+                <span class="timeline-date">// 2023 - PRESENT</span>
+                <h4 class="timeline-title-vert">Cybersecurity Trainer</h4>
+                <h5 class="timeline-subtitle-vert">Livewire</h5>
+                <p class="timeline-text-vert">
+                  Responsible for creating security curriculums and conducting interactive training camps in Ethical Hacking, Web Security, Vulnerability Assessment, and Python scripting for network administrators and engineers.
+                </p>
+              </div>
+            </li>
+
+            <!-- Timeline Item 2 -->
+            <li class="timeline-vertical-item">
+              <div class="timeline-vertical-body">
+                <span class="timeline-date">// 2020 - 2023</span>
+                <h4 class="timeline-title-vert">BCA Graduate (Computer Applications)</h4>
+                <h5 class="timeline-subtitle-vert">TBML College</h5>
+                <p class="timeline-text-vert">
+                  Studied core concepts of database schemas, operating systems, networking models, and cyber-legislation. Undertook practical labs in secure coding concepts and local network defense setups.
+                </p>
+              </div>
+            </li>
+
+            <!-- Timeline Item 3 -->
+            <li class="timeline-vertical-item">
+              <div class="timeline-vertical-body">
+                <span class="timeline-date">// 2022 - 2023</span>
+                <h4 class="timeline-title-vert">SOC Analyst & Security Intern</h4>
+                <h5 class="timeline-subtitle-vert">SIEM Labs (Contract)</h5>
+                <p class="timeline-text-vert">
+                  Maintained network logs, monitored active alerts via SIEM consoles, prepared incident remediation reports, and verified patch compliance on server nodes.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Section 9: Contact Section
+       ========================================== -->
+  <section class="section-padding" id="contact">
+    <div class="container">
+      
+      <div class="cyber-section-header text-center">
+        <span class="section-code-label">&lt;transmit_secure_signal&gt;</span>
+        <h2 class="section-title">SECURE <span>GATEWAY</span></h2>
+      </div>
+
+      <div class="row">
+        <!-- Contact Information Info Panels -->
+        <div class="col-lg-5 mb-5 mb-lg-0">
+          <div class="contact-info-panel">
+            <h3 class="font-cyber mb-4" style="font-size: 1.3rem;">OPERATIONAL CHANNELS</h3>
+            
+            <div class="contact-info-item">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div>
+                <div class="contact-label">Secure Email Address</div>
+                <p class="contact-text-detail">sulaiman@livewire-trainer.com</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-icon">
+                <i class="fas fa-location-dot"></i>
+              </div>
+              <div>
+                <div class="contact-label">Geographic Location</div>
+                <p class="contact-text-detail">TBML College Campus / Livewire Center, India</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-icon">
+                <i class="fas fa-key"></i>
+              </div>
+              <div>
+                <div class="contact-label">PGP Public Fingerprint</div>
+                <p class="contact-text-detail font-mono" style="font-size: 0.8rem;">E04A 749D 933A FB51 0422</p>
+              </div>
+            </div>
+
+            <div class="contact-social-list">
+              <a href="#" class="contact-social-btn"><i class="fab fa-github"></i></a>
+              <a href="#" class="contact-social-btn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="contact-social-btn"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="contact-social-btn"><i class="fab fa-discord"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal Input Form -->
+        <div class="col-lg-7">
+          <div class="terminal-form-card">
+            <!-- Header bar -->
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <div class="terminal-title">SULAIMAN-MAIL-DAEMON.SH</div>
+              <div><i class="fas fa-paper-plane"></i></div>
+            </div>
+            
+            <!-- Terminal body -->
+            <div class="terminal-form-body">
+              <p class="terminal-intro-text">
+                &gt; INITIALIZING SECURE MAIL TUNNEL PROTOCOL...<br>
+                &gt; STATE: STANDBY. DEFINE PARAMETERS BELOW.
+              </p>
+              
+              <form id="contact-form">
+                <!-- Name Row -->
+                <div class="form-terminal-row">
+                  <label class="form-terminal-prompt" for="input-name">sulaiman-sec@mail:~# INPUT NAME</label>
+                  <input type="text" class="form-terminal-input" id="input-name" name="name" required placeholder="Enter sender identifier...">
+                </div>
+
+                <!-- Email Row -->
+                <div class="form-terminal-row">
+                  <label class="form-terminal-prompt" for="input-email">sulaiman-sec@mail:~# INPUT SMTP EMAIL</label>
+                  <input type="email" class="form-terminal-input" id="input-email" name="email" required placeholder="Enter sender return channel...">
+                </div>
+
+                <!-- Message Row -->
+                <div class="form-terminal-row">
+                  <label class="form-terminal-prompt" for="input-message">sulaiman-sec@mail:~# INPUT TRANSMISSION PAYLOAD</label>
+                  <textarea class="form-terminal-input" id="input-message" name="message" required placeholder="Enter encrypted message bytes..."></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-terminal-row mb-0 mt-4">
+                  <button type="submit" class="terminal-submit-btn">TRANSMIT PACKETS</button>
+                </div>
+              </form>
+              
+              <hr style="border-top: 1px solid rgba(0, 255, 136, 0.2); margin: 20px 0 10px;">
+              <div id="form-terminal-status" class="font-mono text-muted" style="font-size: 0.8rem;">
+                TERMINAL READY. STANDING BY...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Futuristic Map HUD -->
+      <div class="row mt-5">
+        <div class="col-12">
+          <div class="map-hud-wrapper">
+            <div class="hud-corner hud-corner-tl"></div>
+            <div class="hud-corner hud-corner-tr"></div>
+            <div class="hud-corner hud-corner-bl"></div>
+            <div class="hud-corner hud-corner-br"></div>
+            <div class="map-glow-points"></div>
+            <!-- Dark Mode map iframe style -->
+            <iframe 
+              class="map-hud-frame"
+              src="https://maps.google.com/maps?q=TBML%20College,%20Porayar&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+              style="filter: invert(90%) hue-rotate(180deg) contrast(120%) saturate(60%);"
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       Section 10: Footer
+       ========================================== -->
+  <footer class="cyber-footer">
+    <div class="container text-center text-lg-start">
+      <div class="row align-items-center">
+        <!-- Brand & Clock -->
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <div class="navbar-brand cyber-logo mb-2" style="font-size: 1.4rem;">
+            SULAIMAN<span>.SEC</span>
+          </div>
+          <div class="footer-grid-info font-mono">
+            TIME STATUS: <span id="hud-digital-clock">00:00:00</span> UTC<br>
+            SECURITY CLASSIFICATION: <span class="footer-status-tag">LEVEL 4 CLEARANCE</span>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="col-lg-4 mb-4 mb-lg-0 d-flex justify-content-center">
+          <ul class="footer-nav">
+            <li><a href="#hero" class="footer-nav-link">// HERO</a></li>
+            <li><a href="#about" class="footer-nav-link">// ABOUT</a></li>
+            <li><a href="#skills" class="footer-nav-link">// SKILLS</a></li>
+            <li><a href="#projects" class="footer-nav-link">// SECURE CODE</a></li>
+            <li><a href="#contact" class="footer-nav-link">// GATEWAY</a></li>
+          </ul>
+        </div>
+
+        <!-- Security Badge -->
+        <div class="col-lg-4 text-center text-lg-end font-mono" style="font-size: 0.8rem; color: var(--text-muted);">
+          STATUS: <span class="text-success"><i class="fas fa-shield"></i> SSL v3.0 ACTIVE</span><br>
+          INTEGRITY: <span class="text-info"><i class="fas fa-square-poll-vertical"></i> 100% UNCOMPROMISED</span>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-12 text-center">
+          <div class="copyright-text font-mono">
+            &copy; 2026 SULAIMAN. ALL SECURED CHANNELS RESERVED. AUTHORIZED DECRYPTION LOGS REPLICATED.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       Javascript Dependencies
+       ========================================== -->
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <!-- Bootstrap 5 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom Cyber Logic -->
+  <script src="js/script.js"></script>
+</body>
+</html>
